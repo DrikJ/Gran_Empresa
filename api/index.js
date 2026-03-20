@@ -52,5 +52,30 @@ app.post('/api/catalogos', async (req, res) => {
     }
 });
 
+// Ruta GET para obtener los datos y llenar los selectores
+app.get('/api/catalogos/:tipo', async (req, res) => {
+    const { tipo } = req.params;
+    
+    // Mapeamos igual que en el POST
+    const tablasMap = {
+        'Conceptos': 'conceptos',
+        'Destinos': 'destinos',
+        'Productos': 'productos',
+        'Proveedores': 'proveedores',
+        'Unidades de Medida': 'unidades_medida'
+    };
+    
+    const tabla = tablasMap[tipo];
+    if (!tabla) return res.status(400).json({ error: 'Catálogo no válido' });
+
+    try {
+        const [rows] = await pool.query(`SELECT clave, descripcion FROM ${tabla}`);
+        res.json(rows);
+    } catch (error) {
+        console.error("Error al consultar BD:", error);
+        res.status(500).json({ error: 'Error al consultar la base de datos' });
+    }
+});
+
 // Exportamos la app para que Vercel la ejecute como función Serverless
 module.exports = app;

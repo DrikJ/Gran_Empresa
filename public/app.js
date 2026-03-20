@@ -54,9 +54,19 @@ function abrirDocumento(tipo) {
     movimientosActuales = [];
     document.getElementById('titulo-doc').innerText = "Documento de " + tipo;
     document.getElementById('doc-tipo').value = tipo;
-    document.getElementById('lbl-entidad').innerText = (tipo === 'Entrada') ? "Proveedor" : "Destino";
     
-    // Limpiar tabla y totales
+    // Dependiendo si es Entrada o Salida, cambiamos el texto y cargamos el catálogo correcto
+    if (tipo === 'Entrada') {
+        document.getElementById('lbl-entidad').innerText = "Proveedor";
+        cargarOpcionesSelect('doc-entidad', 'Proveedores');
+    } else {
+        document.getElementById('lbl-entidad').innerText = "Destino";
+        cargarOpcionesSelect('doc-entidad', 'Destinos');
+    }
+    
+    // Siempre cargamos los conceptos
+    cargarOpcionesSelect('doc-concepto', 'Conceptos');
+    
     actualizarTabla();
     navegar('documentos');
 }
@@ -122,4 +132,23 @@ function guardarDocumentoCompleto() {
 
     console.log("Objeto preparado para la BD:", dataFinal);
     alert("Frontend Completo.");
+}
+
+async function cargarOpcionesSelect(selectId, tipoCatalogo) {
+    const select = document.getElementById(selectId);
+    select.innerHTML = '<option value="">Cargando...</option>'; // Mensaje de espera
+    
+    try {
+        const respuesta = await fetch(`/api/catalogos/${tipoCatalogo}`);
+        const datos = await respuesta.json();
+        
+        select.innerHTML = '<option value="">Seleccione una opción</option>';
+        datos.forEach(item => {
+            // Agrega cada opción al HTML
+            select.innerHTML += `<option value="${item.clave}">${item.clave} - ${item.descripcion}</option>`;
+        });
+    } catch (error) {
+        console.error("Error cargando opciones:", error);
+        select.innerHTML = '<option value="">Error al cargar</option>';
+    }
 }
