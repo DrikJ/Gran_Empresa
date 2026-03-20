@@ -33,6 +33,7 @@ app.post('/api/catalogos', async (req, res) => {
         'Conceptos': 'conceptos',
         'Destinos': 'destinos',
         'Productos': 'productos',
+        'Proveedores': 'proveedores',
         'Unidades de Medida': 'unidades_medida'
     };
     
