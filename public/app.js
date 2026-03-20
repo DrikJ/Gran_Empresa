@@ -67,10 +67,12 @@ function abrirDocumento(tipo) {
     // Siempre cargamos los conceptos
     cargarOpcionesSelect('doc-concepto', 'Conceptos');
     
+    // ¡NUEVA LÍNEA! Cargamos los productos en el selector del modal
+    cargarOpcionesSelect('m-prod', 'Productos');
+    
     actualizarTabla();
     navegar('documentos');
 }
-
 // Cálculo automático en Modal
 const inPre = document.getElementById('m-precio');
 const inCan = document.getElementById('m-cant');
